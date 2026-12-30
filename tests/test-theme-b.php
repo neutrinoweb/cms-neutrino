@@ -1,0 +1,60 @@
+<?php
+declare(strict_types=1);
+// Works standalone in integration /tests or in isolated theme-work.
+require is_file(__DIR__.'/theme.php')?__DIR__.'/theme.php':__DIR__.'/../app/theme.php';
+$dir=is_file(__DIR__.'/corporate-shop.nwtheme.zip')?__DIR__:__DIR__.'/../examples';
+function checkB(bool $ok,string $label):void{if(!$ok)throw new RuntimeException('FAIL '.$label);echo "PASS $label\n";}
+function rejectB(callable $fn,string $label):void{try{$fn();}catch(DomainException $ex){checkB(true,$label);return;}throw new RuntimeException('Unexpected acceptance: '.$label);}
+$old=nw_theme_import($dir.'/corporate.nwtheme.zip');
+$new=nw_theme_import($dir.'/corporate-shop.nwtheme.zip');
+checkB(count($old['pages'])===9,'exact original A package still imports');
+checkB(nw_theme_validate($old)===$old,'original A normalized schema unchanged');
+checkB(count($new['pages'])===10&&in_array('shop',array_column($new['pages'],'slug'),true),'B sample ten pages and shop');
+checkB(nw_theme_validate($new)===$new,'B normalized theme round trip');
+$list=['type'=>'product-list','title'=>'محصولات','limit'=>24];
+$detail=['type'=>'product-detail','title'=>'اطلاعات محصول'];
+$a=['status'=>'published','slug'=>'camera-1','title'=>'دوربین','description'=>'<script>malicious-test</script>','price_toman'=>1295000,'category_slug'=>'camera','media_id'=>7];
+$b=['status'=>'published','slug'=>'keyboard-1','title'=>'صفحه کلید','description'=>'محصول دوم','price_toman'=>980000,'category_slug'=>'keyboard','media_id'=>null];
+$draft=array_replace($a,['status'=>'draft','slug'=>'draft-only']);
+$badSlug=array_replace($a,['slug'=>'evil&action=delete']);
+$badPrice=array_replace($a,['slug'=>'bad-price','price_toman'=>'1300000']);
+$negative=array_replace($a,['slug'=>'negative-price','price_toman'=>-1]);
+$noStatus=$a;unset($noStatus['status']);
+$productRows=[$draft,$badSlug,$badPrice,$negative,$noStatus,$a,$b];
+$ctx=['products'=>$productRows,'product'=>$a];
+$x=nw_theme_render_blocks([$list],[],fn($id)=>'?media='.$id,$ctx);
+checkB(str_contains($x,'?product=camera-1')&&str_contains($x,'?product=keyboard-1'),'two published products rendered');
+checkB(str_contains($x,'?shop=1'),'safe shop link');
+checkB(str_contains($x,'<bdi dir="ltr">1,295,000</bdi> تومان'),'exact integer price formatting');
+checkB(str_contains($x,'src="?media=7"'),'safe media URL from resolver');
+checkB(str_contains($x,'&lt;script&gt;')&&!str_contains($x,'<script>'),'product text HTML escaped');
+checkB(!str_contains($x,'draft-only'),'draft product hidden');
+checkB(!str_contains($x,'bad-price')&&!str_contains($x,'negative-price'),'strict price typing and bounds');
+checkB(!str_contains($x,'action=delete'),'malicious slug omitted');
+checkB(substr_count($x,'nwth-product-card')===2,'rows missing published flag omitted');
+checkB(!str_contains($x,'<form')&&!str_contains($x,'<input'),'no theme purchase controls');
+$x=nw_theme_render_blocks([array_replace($list,['category_slug'=>'camera'])],[],null,$ctx);
+checkB(str_contains($x,'?product=camera-1')&&!str_contains($x,'?product=keyboard-1'),'category filter');
+$x=nw_theme_render_blocks([array_replace($list,['limit'=>1])],[],null,$ctx);
+checkB(substr_count($x,'nwth-product-card')===1,'limit enforced after invalid rows skipped');
+$x=nw_theme_render_blocks([$detail],[],fn($id)=>'?media='.$id,$ctx);
+checkB(str_contains($x,'nwth-product-detail-grid')&&str_contains($x,'دوربین')&&str_contains($x,'<bdi dir="ltr">1,295,000</bdi> تومان')&&!str_contains($x,'<form'),'product detail data only');
+$x=nw_theme_render_blocks([$detail],[],fn()=>'?media=8',$ctx);
+checkB(!str_contains($x,'src="?media=8"'),'mismatching media ID omitted');
+$x=nw_theme_render_blocks([$detail],[],fn()=>'https://external.example/a',$ctx);
+checkB(!str_contains($x,'external.example'),'external media URL rejected');
+$x=nw_theme_render_blocks([$detail],[],null,['product'=>$draft]);
+checkB(!str_contains($x,'دوربین')&&str_contains($x,'محصول در دسترس نیست'),'nonpublished detail unavailable');
+$x=nw_theme_render_blocks([$list,$detail]);
+checkB(str_contains($x,'هنوز محصول منتشرشده‌ای')&&str_contains($x,'محصول در دسترس نیست'),'no commerce context is empty without sample data');
+checkB(nw_theme_link('?shop=1')==='?shop=1'&&nw_theme_link('?product=camera-1')==='?product=camera-1','new internal routes permit exact safe links');
+foreach(['?shop=0','?shop=01','?shop=1&payment=1','?product=x&quantity=2','?product=../x','?product=x%0a','?product=x#y','?cart=1','javascript:alert(1)'] as $url)
+ rejectB(fn()=>nw_theme_link($url),'new route injection rejected '.$url);
+rejectB(fn()=>nw_theme_validate_blocks([array_replace($list,['category_slug'=>'../secret'])]),'category filter injection rejected');
+rejectB(fn()=>nw_theme_validate_blocks([array_replace($list,['limit'=>25])]),'product list cap');
+rejectB(fn()=>nw_theme_validate_blocks([array_replace($list,['limit'=>'2'])]),'product list limit must be integer');
+rejectB(fn()=>nw_theme_validate_blocks([array_replace($list,['products'=>[$a]])]),'theme-supplied catalogue row rejected');
+rejectB(fn()=>nw_theme_validate_blocks([array_replace($detail,['product'=>$a])]),'theme-supplied fixed product rejected');
+rejectB(fn()=>nw_theme_validate_blocks([array_replace($detail,['checkout'=>true])]),'theme-supplied checkout control rejected');
+$big=PHP_INT_MAX;checkB(str_contains(nw_theme_product_price($big),preg_replace('/(?<=\d)(?=(?:\d{3})+$)/',',',(string)$big)),'large integer exact no float conversion');
+echo "ALL STAGE B THEME TESTS PASSED\n";
