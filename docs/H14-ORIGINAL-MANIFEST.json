@@ -1,0 +1,111 @@
+{
+  "release": "H14-RC1",
+  "base_full_sha256": "363ae7462c279d130a27ea43b237cc7758b73e721c2399906d46f316c381fecc",
+  "paths": 170,
+  "changed": [
+    {
+      "path": "README-E-FA.md",
+      "before": "b06d83d45f59408a1a73cdde0b84afc9dba01b7a9e882ec0493a894ade286187",
+      "after": "242f6972ecca1e389b47da4fb0b70880b94ea9dc6d6ce1f0f6604e219d8a2670"
+    },
+    {
+      "path": "app/ai-context.php",
+      "before": "3c65829821c560e9ad531e35561bace0a6dffdb52f5a7673eea10f51e43dd251",
+      "after": "04178f491d641e0ffab6a3b0e9c0445ad9a9bb8ebb89352a0795008530499458"
+    },
+    {
+      "path": "app/ai-image.php",
+      "before": "caf941c30886d143bc0ee89231782f8ecb4a1a59084678da1ba16650d3b39b12",
+      "after": "d6bc871f9133c42ac1a285351b5e943de1a55dcf33e726cd632abd9c78aed033"
+    },
+    {
+      "path": "app/ai-provider.php",
+      "before": "08352a0f2381b6ea6186a102319d3f0a7477222e512d0bd5130ccaea128d7ae8",
+      "after": "9fe9b2b2968cb4eb9d65313995c58aeb1ae9b4d6794c3a191c7055385a86765d"
+    },
+    {
+      "path": "app/ai-service.php",
+      "before": "66c8832c1718c3d2ee5fa5117e7fa6fcd0a0a090bfdf1b89396c17a5f162934c",
+      "after": "530cc3bd04552cbf4969acc844e6508af2bc0b8d9706caf57a632eb6f28af929"
+    },
+    {
+      "path": "app/ai-views.php",
+      "before": "aebd1401ff87c7f71745e9941c803d31476d3a2a39eda829b27eee342009c333",
+      "after": "f259037d84c874f23a4f2939743cc6d7700492c48421fb673a359d8d836e0655"
+    },
+    {
+      "path": "app/install.php",
+      "before": "c728239f691f22e89ad0f6d190bad70f73d28b1e70f4d4739ede4b6bdcd78b66",
+      "after": "71a8d37499e51f12b467e833b72a12659f57af463925e7ad4e6ec68cf8b23ddb"
+    },
+    {
+      "path": "public_html/assets/ai-context.js",
+      "before": "3f4df7eceaf67150cecf959d229565a5458b6f00346ce07846f30261d49af062",
+      "after": "3a93f394266785d2525eb13c67002fe8b7c00a99e135883e49e92061059e4761"
+    },
+    {
+      "path": "public_html/assets/ai-models.js",
+      "before": "be8e3c57afab638a8a6cef12309d546c81199190dec6bb84f8a0e971dcc8288a",
+      "after": "2d30b5473740f43b7ae6ab3cb65c1d6919ce49a131a66067ae857cc11ea0de8c"
+    }
+  ],
+  "archives": {
+    "NeutrinoWeb-CMS-H14-RC1-FULL.zip": "de228ff5357d70f9af68be516f0430343fc5742e14fa24739adbc33271e15066",
+    "NeutrinoWeb-CMS-H14-RC1-PATCH-H13.3.zip": "81b0a731c85d228bb9e2896892ab3e04e06deb76d7f179f21bba7c72e5f8b3f5",
+    "NeutrinoWeb-CMS-H14-RC1-ROLLBACK-H13.3.zip": "cf5f6756eb335a07adae273631f90ea30437f9a055e79b41fa10c8f42b9aecef"
+  },
+  "db_schema_change": false,
+  "fresh_install_builtin_available": true,
+  "existing_install_explicit_enable": true,
+  "automatic_paid_enable": false,
+  "qa": {
+    "pass": 40,
+    "checks": [
+      "owner claim False",
+      "cold installer False",
+      "owner login False",
+      "built-in center visible",
+      "separate admin and public text profiles",
+      "separate two image providers",
+      "typed model metadata and select",
+      "admin text profile saved encrypted",
+      "actual article draft route fixture",
+      "typed image metadata excludes text",
+      "image profile saved",
+      "actual image generation route fixture",
+      "private preview rendered",
+      "actual PNG validated and converted to WebP",
+      "private preview unauthenticated denied",
+      "idempotent image replay",
+      "no duplicate preview",
+      "explicit media save",
+      "media library actual record",
+      "AvalAI separate image credential",
+      "brand style stored",
+      "cover plan without inference",
+      "AvalAI image studio generation fixture",
+      "studio visual review required",
+      "studio save after visual review",
+      "studio media persisted",
+      "owner claim True",
+      "cold installer True",
+      "owner login True",
+      "H13.3 signed module gate",
+      "upgrade preexisting encrypted profile seeded",
+      "upgrade explicit opt-in",
+      "upgrade no consent refused",
+      "upgrade owner enable",
+      "old dormant text profile disabled; cipher unchanged",
+      "old dormant image profile disabled; cipher retained",
+      "built-in center visible",
+      "separate admin and public text profiles",
+      "separate two image providers",
+      "rollback H13.3 original signed gate"
+    ],
+    "fixture_only": true,
+    "paid_requests": 0
+  },
+  "independent_guard_qa": "48/48 actual H13.3 Windows UI, same exact JS SHA",
+  "guard_patch_sha256": "3a93f394266785d2525eb13c67002fe8b7c00a99e135883e49e92061059e4761",
+  "live_inference_tested_on_H14": false
+}

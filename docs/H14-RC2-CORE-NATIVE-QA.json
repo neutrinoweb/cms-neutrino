@@ -1,0 +1,112 @@
+{
+  "source_sha256": "2e1f9b2be361515e5940a1251d8be1ed59d1f535dfe7ce1d3caa88206f62de83",
+  "environment": "native Windows PHP/MariaDB/headless Chrome, isolated local install only",
+  "paid_call_cap": 0,
+  "paid_calls": 0,
+  "provider": "deterministic test-only transport callback",
+  "controls": {
+    "setup_claim": true,
+    "real_install": true,
+    "real_login": true,
+    "built_in_AI_fresh_install_no_PEM": true,
+    "both_builtin_profiles_available_no_module": true,
+    "synthetic_profile_private": true,
+    "uploaded_real_media": true,
+    "editor_form_qa-page-diff": true,
+    "save_page_form": true,
+    "page_publish_form": true,
+    "all_blocks_seeded": true,
+    "public_initial_text": true,
+    "actual_page_diff_proposed": true,
+    "proposal_does_not_mutate": true,
+    "explicit_confirm_required": true,
+    "csrf_rejected": true,
+    "cross_origin_rejected": true,
+    "other_page_apply_refused": true,
+    "original_unchanged_after_rejects": true,
+    "real_unsaved_title_blocked": true,
+    "builder_serialized_unsaved_block": true,
+    "real_unsaved_block_blocked": true,
+    "actual_apply_draft_UI": true,
+    "exact_only_selected_field_changed": true,
+    "nested_layout_style_assets_dynamic_refs_preserved": true,
+    "published_json_unchanged": true,
+    "public_unchanged_after_AI_save": true,
+    "stale_context_rejected": true,
+    "visual_same_revision": true,
+    "real_visual_loaded_AI_text": true,
+    "visual_owner_AI_mount": true,
+    "nested_dynamic_canvas": true,
+    "visual_unsaved_true": true,
+    "visual_dirty_proposal_blocked": true,
+    "visual_undo_clean": true,
+    "visual_actual_diff": true,
+    "visual_proposal_no_mutation": true,
+    "visual_dirty_apply_blocked": true,
+    "visual_undo_clean_again": true,
+    "visual_actual_apply_UI_HTTP": true,
+    "visual_reload_new_revision": true,
+    "visual_ai_only_text_changed": true,
+    "visual_AI_public_unchanged": true,
+    "real_visual_manual_field": true,
+    "visual_undo": true,
+    "visual_redo": true,
+    "real_visual_save": true,
+    "visual_save_diff_only": true,
+    "visual_stale_revision_rejected": true,
+    "visual_saved_but_old_context_gate": true,
+    "visual_old_context_no_dispatch": true,
+    "reject_QA_NESTED": true,
+    "reject_QA_STYLE": true,
+    "reject_QA_MEDIA": true,
+    "reject_QA_SCRIPT": true,
+    "reject_QA_PHP": true,
+    "editor_no_AI_mount": true,
+    "editor_no_owner_AI": true,
+    "editor_visual_no_AI_mount": true,
+    "real_revision_restore": true,
+    "after_restore_public_still_original": true,
+    "explicit_local_publish_changes_public": true
+  },
+  "publication": "Only explicit publish of synthetic local test page; no production action",
+  "fixture_route_only": true,
+  "h14_core_manifest": {
+    "base_archive": "NeutrinoWeb-CMS-H14-RC1-FULL.zip",
+    "base_sha256": "de228ff5357d70f9af68be516f0430343fc5742e14fa24739adbc33271e15066",
+    "full_archive": "NeutrinoWeb-CMS-H14-RC2-CORE-FULL.zip",
+    "full_sha256": "2e1f9b2be361515e5940a1251d8be1ed59d1f535dfe7ce1d3caa88206f62de83",
+    "scope": "selective Vvveb AI mount into H14 RC1, preserve H14 model discovery; no SQL or new files",
+    "changed_paths": {
+      "app/ai-context.php": {
+        "before_sha256": "04178f491d641e0ffab6a3b0e9c0445ad9a9bb8ebb89352a0795008530499458",
+        "after_sha256": "2cd1e63bee5624fef2dd5db19d5a42ec2423300f9a3d37727ffe29a83e470ab6"
+      },
+      "app/visual-editor.php": {
+        "before_sha256": "3e864800080c76fc0fe30eafd275d146360219cb0f293fc57ac628a15fa1c1bb",
+        "after_sha256": "41cddb174cee2a67698f5611db43708215f364047dc5a85646e08324084ce547"
+      },
+      "app/visual-editor-shell.html": {
+        "before_sha256": "7631609427add172c28e4691388bf67f65fd522b214d891722024bcbe615a951",
+        "after_sha256": "0763830163318988f746939af975bdf1c0aeebd7a949ef771733c4e3b36b11c4"
+      },
+      "public_html/assets/vvveb-adapter.js": {
+        "before_sha256": "1fff7a04336e84e564dd2ab966909e1fd6193c396994a7a3d6202ada4efed3a7",
+        "after_sha256": "3175591e2f3d6ec2448f28f6ac602616cf87e8f95d63901e36b62eb1c9d1e6c3"
+      },
+      "public_html/assets/ai-context.js": {
+        "before_sha256": "3a93f394266785d2525eb13c67002fe8b7c00a99e135883e49e92061059e4761",
+        "after_sha256": "d3d53332f02494ce33bf5c7a5679e75289af947319bb972d51d584abb6101e9f"
+      },
+      "public_html/assets/ai-context.css": {
+        "before_sha256": "23d4d9dfcf5794c2aad9f23ea725e77943d8be50ab9c16df370c029590edab6a",
+        "after_sha256": "a3c6389d75a09580353726768655f64d92e50408bd48cd7253b1fdeb2c1e78cb"
+      }
+    }
+  },
+  "actual_model_requests": 0,
+  "provider_fixture_calls": 7,
+  "summary": "Same scoped AI text Diff from conventional page and Vvveb; dirty and stale visual guard; reload new revision; nested/style/media changes unsupported.",
+  "cleanup": "PASS: isolated temp data dir removed; own PHP/MariaDB processes stopped",
+  "live_model": false,
+  "not_production": true
+}
