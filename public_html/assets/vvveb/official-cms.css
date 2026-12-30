@@ -1,0 +1,228 @@
+/* NeutrinoWeb integration overlay: upstream editor.css is unchanged. */
+@font-face{font-family:Vazirmatn;src:url(../vazirmatn.woff2) format("woff2");font-display:swap}
+#nw-vv-official{overflow:hidden}
+#nw-vv-official [hidden]{display:none!important}
+#nw-vv-official [data-nw-disabled]{opacity:.35;cursor:not-allowed!important;pointer-events:none}
+#nw-vv-official .nw-vv-inspector{direction:rtl;padding:.75rem;overflow:auto;max-height:calc(100vh - 95px);font-family:Vazirmatn,sans-serif;font-size:.88rem}
+#nw-vv-official .nw-vv-inspector h3{font-size:1.04rem}#nw-vv-official .nw-vv-inspector h4{font-size:.92rem;margin-top:.7rem}
+#nw-vv-official .nw-vv-field{display:block;margin:0 0 .65rem}
+#nw-vv-official .nw-vv-field>span{display:block;margin-bottom:.2rem;color:var(--bs-secondary-color)}
+#nw-vv-official .nw-vv-inspector textarea{resize:vertical;min-height:64px}
+#nw-vv-official .nw-vv-fieldcard{padding:.5rem;border:1px solid var(--bs-border-color);border-radius:.4rem;margin-bottom:.5rem}
+#nw-vv-official .nw-vv-check{display:flex;align-items:center;gap:.45rem;margin-bottom:.55rem}
+#nw-vv-official .components-list li[data-type] .nw-vv-add{position:absolute;top:3px;right:3px;min-width:24px;padding:2px 6px;font-size:12px;line-height:20px}
+#nw-vv-official .components-list li[data-type]{position:relative;font-size:11px;font-family:Vazirmatn,sans-serif;min-height:62px;padding:19px 2px 2px}
+#nw-vv-official .components-list li[data-type][hidden]{display:none!important}
+#nw-vv-official #nw-vv-layers{padding:.25rem;direction:rtl;display:flex;flex-direction:column;gap:3px;font-family:Vazirmatn,sans-serif}
+#nw-vv-official #nw-vv-layers button{text-align:right;font-size:.75rem}
+#nw-vv-official #nw-vv-layers .selected{color:var(--bs-primary);outline:1px solid var(--bs-primary)}
+#nw-vv-official #nw-vv-status{font-family:Vazirmatn,sans-serif;color:var(--bs-success);font-size:.78rem}
+#nw-vv-official #nw-vv-status.nw-vv-error{color:var(--bs-danger)}
+#nw-vv-official #select-actions{pointer-events:auto}
+#nw-vv-official #select-actions button{background:transparent;color:inherit;border:0;padding:2px 7px;text-decoration:none}
+#nw-vv-official #dragElement-clone{pointer-events:none!important}
+#nw-vv-official .nw-media-dialog .button{border:1px solid #769675;background:#263527;color:#eef6e9;border-radius:8px;padding:6px 12px}
+#nw-vv-official .nw-media-dialog{direction:rtl;font-family:Vazirmatn,sans-serif}
+#nw-vv-official .nw-media-dialog input{width:100%;margin-top:4px;padding:6px;background:#101613;color:#eee;border:1px solid #4d6352;border-radius:5px}
+.nw-media-dialog::backdrop{background:rgba(0,0,0,.76);backdrop-filter:blur(3px)}
+.nw-media-dialog-inner{display:grid;gap:14px;padding:clamp(16px,2.5vw,25px)}
+.nw-media-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.nw-media-dialog-head h2{margin:0 0 5px;font-size:1.2rem}
+.nw-media-dialog-head p,.nw-media-status{margin:0}
+.nw-media-dialog-head .button{flex-shrink:0}
+.nw-media-picker-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.nw-media-choice{appearance:none;display:grid;gap:8px;text-align:start;padding:9px;background:#0d110f;color:#f5f7f6;border:1px solid rgba(255,255,255,.07);border-radius:10px;cursor:pointer;min-width:0;font:inherit}
+.nw-media-choice img{aspect-ratio:4/3;width:100%;object-fit:cover;border-radius:6px;background:#202822}
+.nw-media-choice strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;font-size:.88rem}
+.nw-media-choice small{font-size:.72rem}
+.nw-media-choice:hover,.nw-media-choice.current{border-color:#abe5c4}
+.nw-media-choice:focus-visible{outline:2px solid #abe5c4;outline-offset:3px}
+.nw-media-empty{grid-column:1/-1;padding:12px 8px}
+.nw-media-dialog-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.8rem}
+#nw-vv-official .components-list li[data-type]{padding:45px 2px 6px;background-position:center 13px!important;background-size:27px!important;min-height:77px}
+#nw-vv-official #top-panel button[disabled]{opacity:.25;background:transparent!important}
+
+/* Existing NeutrinoWeb logo; contrast maintained in original editor chrome. */
+#nw-vv-official .sidebar .logo a.img img{width:26px;height:26px;max-width:26px;max-height:26px;background:#8ac257;border-radius:5px;padding:2px;box-sizing:border-box;filter:none!important;}
+
+/* NeutrinoWeb / Model Studio editor chrome. Do not apply to the editable iframe. */
+html[data-bs-theme="dark"] #nw-vv-official {
+  --nw-editor-bg:#090a0b;
+  --nw-editor-panel:#101113;
+  --nw-editor-raised:#17181b;
+  --nw-editor-line:#2b2d31;
+  --nw-editor-text:#eeeeef;
+  --nw-editor-muted:#a2a4aa;
+  --nw-editor-accent:#a3cf7a;
+  --bs-body-bg:var(--nw-editor-bg);
+  --bs-body-bg-rgb:9,10,11;
+  --bs-body-color:var(--nw-editor-text);
+  --bs-body-color-rgb:238,238,239;
+  --bs-secondary-color:var(--nw-editor-muted);
+  --bs-secondary-bg:var(--nw-editor-panel);
+  --bs-secondary-bg-rgb:16,17,19;
+  --bs-tertiary-bg:var(--nw-editor-raised);
+  --bs-tertiary-bg-rgb:23,24,27;
+  --bs-border-color:var(--nw-editor-line);
+  --bs-primary:var(--nw-editor-accent);
+  --bs-primary-rgb:163,207,122;
+  --bs-link-color:#dddddd;
+  --bs-link-hover-color:#ffffff;
+  background:var(--nw-editor-bg);
+  color:var(--nw-editor-text);
+}
+html[data-bs-theme="dark"] #nw-vv-official #vvveb-builder {
+  --bs-border-color:var(--nw-editor-line);
+}
+html[data-bs-theme="dark"] #nw-vv-official .sidebar,
+html[data-bs-theme="dark"] #nw-vv-official #vvveb-builder #top-panel,
+html[data-bs-theme="dark"] #nw-vv-official #vvveb-builder #bottom-panel {
+  background:#0b0c0e;
+  border-color:var(--nw-editor-line);
+  box-shadow:none;
+}
+html[data-bs-theme="dark"] #nw-vv-official #vvveb-builder #left-panel,
+html[data-bs-theme="dark"] #nw-vv-official #vvveb-builder #right-panel {
+  background:var(--nw-editor-panel);
+  border-color:var(--nw-editor-line);
+  box-shadow:none;
+}
+html[data-bs-theme="dark"] #nw-vv-official #vvveb-builder #canvas {
+  background:var(--nw-editor-bg);
+}
+html[data-bs-theme="dark"] #nw-vv-official .nav-link {
+  color:var(--nw-editor-muted);
+  border-radius:5px;
+}
+html[data-bs-theme="dark"] #nw-vv-official .nav-link.active {
+  color:#f1f1f1;
+  background:var(--nw-editor-raised);
+  border-color:#383a3f;
+}
+html[data-bs-theme="dark"] #nw-vv-official .nav-link.active i {
+  color:var(--nw-editor-accent);
+}
+html[data-bs-theme="dark"] #nw-vv-official .components-list li[data-type] {
+  /* Upstream icon cards use invert(93%) to invert black SVG icons.
+     Supply inverse neutral shades to render dark cards under that filter. */
+  background-color:#fbfafa;
+  border:1px solid #dedcda;
+  border-radius:7px;
+  color:#181818;
+  transition:border-color .15s,background-color .15s;
+}
+html[data-bs-theme="dark"] #nw-vv-official .components-list li[data-type]:hover {
+  background-color:#e9e9e9;
+  border-color:#969696;
+}
+html[data-bs-theme="dark"] #nw-vv-official .form-control,
+html[data-bs-theme="dark"] #nw-vv-official .form-select {
+  background-color:#101113;
+  color:#eee;
+  border-color:#37393d;
+  border-radius:6px;
+}
+html[data-bs-theme="dark"] #nw-vv-official .btn-primary {
+  --bs-btn-color:#161719;
+  --bs-btn-bg:#ddd;
+  --bs-btn-border-color:#ddd;
+  --bs-btn-hover-color:#111;
+  --bs-btn-hover-bg:#f0f0f0;
+  --bs-btn-hover-border-color:#f0f0f0;
+  --bs-btn-active-color:#111;
+  --bs-btn-active-bg:#c9c9c9;
+  --bs-btn-active-border-color:#c9c9c9;
+  --bs-btn-disabled-color:#8f9196;
+  --bs-btn-disabled-bg:#1a1b1e;
+  --bs-btn-disabled-border-color:#2b2d31;
+  border-radius:5px;
+}
+html[data-bs-theme="dark"] #nw-vv-official .btn-light {
+  --bs-btn-color:#d6d7da;
+  --bs-btn-bg:#18191c;
+  --bs-btn-border-color:#303236;
+  --bs-btn-hover-color:#fff;
+  --bs-btn-hover-bg:#25272a;
+  --bs-btn-hover-border-color:#45484d;
+  --bs-btn-active-color:#fff;
+  --bs-btn-active-bg:#242629;
+  --bs-btn-active-border-color:#666d60;
+  border-radius:5px;
+}
+html[data-bs-theme="dark"] #nw-vv-official #top-panel .btn-light {
+  color:#d5d6d8;
+  --bs-btn-bg:transparent;
+  --bs-btn-hover-bg:#202124;
+  --bs-btn-active-bg:#242629;
+  --bs-btn-hover-color:#fff;
+}
+html[data-bs-theme="dark"] #nw-vv-official #top-panel .btn-light.active {
+  color:var(--nw-editor-accent);
+}
+html[data-bs-theme="dark"] #nw-vv-official #top-panel .btn-group,
+html[data-bs-theme="dark"] #nw-vv-official #top-panel .btn-group .btn {
+  border-radius:5px;
+}
+html[data-bs-theme="dark"] #nw-vv-official #top-panel img {
+  filter:brightness(0) invert(.78);
+}
+html[data-bs-theme="dark"] #nw-vv-official :is(button,input,select,textarea,a):focus-visible {
+  outline:2px solid var(--nw-editor-accent);
+  outline-offset:2px;
+  box-shadow:none;
+}
+html[data-bs-theme="dark"] #nw-vv-official #vvveb-builder #select-box,
+html[data-bs-theme="dark"] #nw-vv-official #vvveb-builder #highlight-box,
+html[data-bs-theme="dark"] #nw-vv-official #vvveb-builder #drop-highlight-box {
+  border-color:var(--nw-editor-accent);
+  background:transparent;
+}
+html[data-bs-theme="dark"] #nw-vv-official #vvveb-builder #select-actions {
+  background:#171a16;
+  border:1px solid var(--nw-editor-accent);
+  color:#f0f2ed;
+  border-radius:6px 6px 0 0;
+}
+html[data-bs-theme="dark"] #nw-vv-official #select-actions button:hover {
+  background:#343b30;
+}
+html[data-bs-theme="dark"] #nw-vv-official .nw-media-dialog,
+html[data-bs-theme="dark"] #nw-vv-official .nw-media-choice {
+  background:var(--nw-editor-panel);
+  color:var(--nw-editor-text);
+  border-color:var(--nw-editor-line);
+}
+html[data-bs-theme="dark"] #nw-vv-official .nw-media-choice:hover {
+  border-color:var(--nw-editor-accent);
+}
+
+/* Retain original Vvveb toolbar/panels; narrow devices scroll the same controls
+   instead of letting the fixed desktop columns consume all canvas width. */
+@media(max-width:740px) {
+  #nw-vv-official{overflow:auto}
+  #nw-vv-official #container{min-height:100dvh;height:auto}
+  #nw-vv-official .main{width:calc(100vw - 40px);min-width:0}
+  #nw-vv-official #vvveb-builder{height:auto;min-width:0;padding-bottom:0}
+  #nw-vv-official #vvveb-builder #top-panel{height:auto;min-height:36px;flex-wrap:wrap;justify-content:flex-start;gap:4px;padding:4px}
+  #nw-vv-official #vvveb-builder #top-panel>.btn-group,
+  #nw-vv-official #vvveb-builder #top-panel>div{max-width:100%;margin:0;flex-wrap:wrap}
+  #nw-vv-official #vvveb-builder #top-panel .btn-group.me-3{margin-right:4px!important}
+  #nw-vv-official #vvveb-builder #left-panel,
+  #nw-vv-official #vvveb-builder #right-panel{position:relative;top:auto;width:100%;max-width:100%;height:auto;float:none;border:0;border-bottom:1px solid var(--bs-border-color);overflow:auto}
+  #nw-vv-official #vvveb-builder #left-panel{max-height:42dvh}
+  #nw-vv-official #vvveb-builder #right-panel{max-height:45dvh;min-height:120px}
+  #nw-vv-official #vvveb-builder #left-panel .components-list,
+  #nw-vv-official #vvveb-builder #right-panel .component-properties{width:100%}
+  #nw-vv-official #vvveb-builder #canvas{position:relative;top:auto;left:auto;right:auto;margin:0;width:100%;height:64dvh;min-height:330px}
+  #nw-vv-official #vvveb-builder #canvas #iframe-wrapper{max-width:100%;height:100%}
+  #nw-vv-official #vvveb-builder #bottom-panel{position:relative;left:auto;right:auto;bottom:auto;width:100%;height:auto;min-height:30px}
+  #nw-vv-official #vvveb-builder #bottom-panel .breadcrumb{flex-wrap:wrap;margin-bottom:0}
+}
+
+/* The + controls are inside the upstream inverted icon cards. */
+html[data-bs-theme="dark"] #nw-vv-official .components-list li[data-type] .nw-vv-add {
+  background:#e9e9e9;color:#111;border-color:#cecece;
+}
+html[data-bs-theme="dark"] #nw-vv-official .components-list li[data-type] .nw-vv-add:hover {
+  background:#d0d0d0;color:#111;border-color:#999;
+}

@@ -1,0 +1,31 @@
+/* Scoped product workspace; does not change shared dashboard or public/payment surfaces. */
+.nwcm-product-editor{display:grid;gap:14px;min-width:0}
+.nwcm-product-editor [hidden]{display:none!important}
+.nwcm-product-editor .product-intro{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.nwcm-product-editor .product-intro h2{margin:8px 0}
+.nwcm-product-editor .product-intro-metrics,.nwcm-product-editor .product-seo-facts{display:flex;gap:10px;flex-wrap:wrap}
+.nwcm-product-editor .product-intro-metrics>span,.nwcm-product-editor .product-seo-facts>div{background:#1b1d1e;padding:12px 16px;border-radius:12px;min-width:115px;display:grid;gap:4px}
+.nwcm-product-editor .product-intro-metrics strong{font-size:21px;color:#abe5c4}
+.nwcm-product-editor .product-tabs{display:flex;gap:8px;flex-wrap:wrap;background:#101112;padding:8px;border-radius:12px}
+.nwcm-product-editor .product-tabs a[aria-current=page]{background:#26332c;color:#abe5c4;border-color:transparent}
+.nwcm-product-editor .product-field-wide{grid-column:1/-1}
+.nwcm-product-editor .product-variant-card{margin-top:12px;padding:12px;background:#1b1d1e;border-radius:12px}
+.nwcm-product-editor .product-variant-card>summary{cursor:pointer;display:flex;justify-content:flex-start;gap:12px;flex-wrap:wrap;padding:6px;list-style:none}
+.nwcm-product-editor .product-variant-card>summary:before{content:'›';font-weight:bold;color:#abe5c4}
+.nwcm-product-editor .product-variant-card[open]>summary:before{content:'⌄'}
+.nwcm-product-editor .product-variant-form{margin-top:14px}
+.nwcm-product-editor .product-option-row{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:8px;margin:9px 0}
+.nwcm-product-editor .product-gallery-selected{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.nwcm-product-editor .product-selected-card{display:grid;gap:7px;min-width:0;background:#1c1e1f;border-radius:12px;padding:8px}
+.nwcm-product-editor .product-selected-card img,.nwcm-product-editor .product-media-grid img{display:block;width:100%;height:100px;object-fit:contain;background:#101112;border-radius:8px}
+.nwcm-product-editor .product-selected-card small,.nwcm-product-editor .product-media-grid small{overflow-wrap:anywhere}
+.nwcm-product-editor .product-gallery-actions{display:flex;gap:5px;flex-wrap:wrap}
+.nwcm-product-editor .product-gallery-actions button{padding:5px 8px;min-height:34px}
+.nwcm-product-editor .product-media-grid [aria-pressed=true]{color:#abe5c4;background:#26332c}
+.nwcm-product-editor .product-seo-preview{padding:18px;border-radius:12px;background:#1a1c1d;overflow-wrap:anywhere;margin:12px 0}
+.nwcm-product-editor .product-seo-preview h3{margin:6px 0;color:#abe5c4}
+.nwcm-product-editor .product-seo-facts>div{flex:1;overflow-wrap:anywhere;min-width:140px}
+@media(max-width:600px){.nwcm-product-editor .product-option-row{grid-template-columns:1fr 1fr}.nwcm-product-editor .product-option-row>button{grid-column:1/-1}.nwcm-product-editor .product-tabs a{min-width:calc(50% - 5px);text-align:center}.nwcm-product-editor .product-intro-metrics>span{min-width:80px}}
+
+.nwcm-product-editor .product-variant-card>summary>span:last-child:not(:first-child){margin-inline-start:auto}
+.nwcm-product-editor .product-option-row input{width:100%;min-width:0;background:#101112;color:#edf0ee;border:1px solid #333938;border-radius:8px;padding:10px 12px;min-height:42px;font:inherit}

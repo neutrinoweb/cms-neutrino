@@ -1,0 +1,11 @@
+This candidate redistributes components supplied in VvvebJs upstream archive.
+Apache-2.0 LICENSE and the original Credits.md identify the bundled icon
+sources. Bootstrap 5.3.3 and Popper 2.9.2 retain their upstream MIT notices in
+their JS headers. Their official complete license files may be retrieved at
+https://github.com/twbs/bootstrap/blob/v5.3.3/LICENSE
+https://github.com/floating-ui/floating-ui/blob/v2.9.2/LICENSE
+Line Awesome fonts: MIT, upstream Credits.md:
+https://github.com/icons8/line-awesome
+Ionicons license is copied from the supplied upstream resources tree.
+Exact third-party complete license text for all vendored assets should be
+verified before public redistribution; this remains a release candidate.

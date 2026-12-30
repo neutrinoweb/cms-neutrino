@@ -1,0 +1,26 @@
+VvvebJs user-supplied source: VvvebJs-1acbab7ebfe3e7b004f1f18c039d26550fc04bd8.zip
+SHA-256 c0ab21c8a116fbbdead5cb15a3824ee75d90acc7890f27ac38703f37d279d7e8
+Repository https://github.com/givanz/VvvebJs
+Pinned commit 1acbab7ebfe3e7b004f1f18c039d26550fc04bd8
+Apache-2.0 LICENSE and upstream Credits.md retained. Original CSS, fonts, logo,
+local Bootstrap 5.3.3/Popper 2.9.2 and selected upstream icons are copied byte for
+byte from the supplied source. The upstream shell editor.html is adapted as
+app/visual-editor-shell.html, retaining official toolbar, sidebar, tabbed
+palettes, navigator, iframe, overlays, inspector, and bottom bar. Unsupported
+raw file actions/code/remote plugins are disabled and their backend/scripts
+not shipped. Original core libs/builder/builder.js and undo.js are vendored with
+targeted modifications: disable runtime template eval; validated CMS block
+drag/drop; local helper path; pointer capture across scriptless canvas; safe
+rollback invalid drop; parent-managed unload warning; moved-node undo fix.
+The typed CMS component registry, inspector mapping, original toolbar bindings,
+and actual PHP document persistence use the existing CMS validation/revision/
+authorization API. This is not unmodified upstream feature parity: HTML/JS/PHP,
+free CSS, generic file manager writes, dynamic embeds, stock media, AI, code
+editor and arbitrary upstream widgets require separate schema or plugin work.
+
+H14 GitHub packaging note: the 17 selected icons in libs/builder/icons/ were
+replaced with original NeutrinoWeb geometric SVGs at their existing paths,
+because exact per-icon historical provenance was not independently established.
+The original Apache license, Credits.md and notices remain. Official Bootstrap,
+Popper and Line Awesome exact package licenses and integrity review are included;
+see THIRD-PARTY-REVIEW.md at the repository root.
